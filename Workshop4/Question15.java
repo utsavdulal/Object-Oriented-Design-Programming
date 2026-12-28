@@ -1,0 +1,25 @@
+package workshop4;
+
+public class Question15 {
+
+    static void method3() throws Exception {
+        throw new Exception("Problem in method3");
+    }
+
+    static void method2() throws Exception {
+        method3();   // not handled here, goes to the caller
+    }
+
+    static void method1() throws Exception {
+        method2();   // not handled here too
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            method1();
+        } catch (Exception e) {
+            System.out.println("main caught: " + e.getMessage());
+        }
+    }
+}
